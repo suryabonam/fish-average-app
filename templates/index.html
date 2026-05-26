@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Aqua Average Calculator
+    </title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='images/logo.png') }}"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+        }
+
+        .hidden{
+            display:none;
+        }
+
+        .sheet-title{
+
+            text-align:center;
+
+            margin-top:35px;
+
+            margin-bottom:25px;
+
+            font-size:28px;
+
+            font-weight:700;
+
+            color:#00d084;
+
+            letter-spacing:1px;
+        }
+
+        .summary-heading{
+
+            text-align:center;
+
+            margin-top:45px;
+
+            margin-bottom:25px;
+
+            font-size:30px;
+
+            color:#ffffff;
+
+            font-weight:700;
+        }
+
+        .buyer-section{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(220px,1fr));
+
+            gap:20px;
+
+            margin-bottom:25px;
+        }
+
+        .strub-item{
+
+            margin-bottom:18px;
+
+            padding:15px;
+
+            border-radius:12px;
+
+            background:
+            rgba(255,255,255,0.03);
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(8px);
+        }
+
+        .input-with-action{
+
+            display:flex;
+
+            gap:10px;
+
+            align-items:center;
+        }
+
+        .input-with-action input{
+
+            flex:1;
+        }
+
+        .fish-type{
+
+            min-width:100px;
+        }
+
+        .result-grid{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(220px,1fr));
+
+            gap:20px;
+
+            margin-top:20px;
+        }
+
+        .result-card{
+
+            padding:25px;
+
+            border-radius:18px;
+
+            text-align:center;
+
+            transition:0.3s ease;
+
+            border:
+            1px solid rgba(255,255,255,0.08);
+
+            background:
+            rgba(255,255,255,0.03);
+
+            backdrop-filter:blur(10px);
+        }
+
+        .result-card:hover{
+
+            transform:translateY(-4px);
+        }
+
+        .result-card h3{
+
+            margin-bottom:15px;
+
+            color:#00d084;
+
+            font-size:22px;
+        }
+
+        .result-card p{
+
+            margin:10px 0;
+
+            font-size:15px;
+
+            color:#ffffff;
+        }
+
+        .result-value{
+
+            font-size:38px;
+
+            font-weight:700;
+
+            color:#00d084;
+        }
+
+        .actions{
+
+            display:flex;
+
+            flex-wrap:wrap;
+
+            gap:15px;
+
+            justify-content:center;
+
+            margin-top:30px;
+        }
+
+        .btn{
+
+            min-width:180px;
+        }
+
+        .input-group label{
+
+            display:block;
+
+            margin-bottom:8px;
+
+            font-weight:600;
+        }
+
+        .input-group input,
+        .fish-type{
+
+            width:100%;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            border:none;
+
+            outline:none;
+
+            font-size:15px;
+        }
+
+        @media(max-width:768px){
+
+            .input-with-action{
+
+                flex-direction:column;
+            }
+
+            .fish-type,
+            .btn-remove{
+
+                width:100%;
+            }
+
+            .sheet-title{
+
+                font-size:22px;
+            }
+
+            .summary-heading{
+
+                font-size:24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="container navbar-content">
+
+            <div class="logo">
+
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    class="logo-img"
+                >
+
+                <span class="logo-text">
+
+                    Aqua Average Calculator
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+        <!-- CALCULATOR -->
+
+        <section class="calculator-card glass">
+
+            <div class="card-header">
+
+                <h2>
+
+                    <i class="fas fa-fish"></i>
+
+                    Aqua Sales Calculator
+
+                </h2>
+
+            </div>
+
+            <!-- BUYER DETAILS -->
+
+            <div class="buyer-section">
+
+                <div class="input-group">
+
+                    <label>
+
+                        Buyer Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="buyer_name"
+                        placeholder="Enter Buyer Name"
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Place
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="place"
+                        placeholder="Enter Place"
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Date
+
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- FORM -->
+
+            <form id="calc-form">
+
+                <!-- WEIGHT -->
+
+                <div class="input-group">
+
+                    <label>
+
+                        <i class="fas fa-weight-hanging"></i>
+
+                        Weight Per Tub (kg)
+
+                    </label>
+
+                    <input
+                        type="text"
+                        inputmode="numeric"
+                        id="strub_weight"
+                        value="35"
+                        required
+                    >
+
+                </div>
+
+                <!-- TUB ENTRIES -->
+
+                <div
+                    class="strubs-container"
+                    id="strubs-list"
+                >
+
+                    <h3 class="sheet-title">
+
+                        Tub Entry Sheet
+
+                    </h3>
+
+                    <!-- DEFAULT TUB -->
+
+                    <div
+                        class="strub-item"
+                        data-index="1"
+                    >
+
+                        <label>
+
+                            Tub 1
+
+                        </label>
+
+                        <div class="input-with-action">
+
+                            <input
+                                type="text"
+                                inputmode="numeric"
+                                class="pieces-input"
+                                placeholder="Enter pieces"
+                                required
+                            >
+
+                            <select class="fish-type">
+
+                                <option value="Rohu">
+                                    Rohu
+                                </option>
+
+                                <option value="Katla">
+                                    Katla
+                                </option>
+
+                                <option value="Grass">
+                                    Grass
+                                </option>
+
+                                <option value="RB">
+                                    RB
+                                </option>
+
+                                <option value="KB">
+                                    KB
+                                </option>
+
+                                <option value="MIX">
+                                    MIX
+                                </option>
+
+                            </select>
+
+                            <button
+                                type="button"
+                                class="btn-remove"
+                                disabled
+                            >
+
+                                <i class="fas fa-times"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        id="add-strub"
+                        class="btn btn-secondary"
+                    >
+
+                        <i class="fas fa-plus"></i>
+
+                        Add Tub
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="calculate-btn"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="fas fa-calculator"></i>
+
+                        Calculate
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- RESULTS -->
+
+        <section
+            id="results"
+            class="results-section"
+        >
+
+            <!-- OVERALL RESULTS -->
+
+            <div class="result-grid">
+
+                <div class="result-card glass">
+
+                    <span class="result-label">
+                        Total Tubs
+                    </span>
+
+                    <span
+                        class="result-value"
+                        id="res-total-strubs"
+                    >
+                        0
+                    </span>
+
+                </div>
+
+                <div class="result-card glass">
+
+                    <span class="result-label">
+                        Total Weight
+                    </span>
+
+                    <span
+                        class="result-value"
+                        id="res-total-weight"
+                    >
+                        0
+                    </span>
+
+                    <span class="unit">
+                        KG
+                    </span>
+
+                </div>
+
+                <div class="result-card glass">
+
+                    <span class="result-label">
+                        Total Pieces
+                    </span>
+
+                    <span
+                        class="result-value"
+                        id="res-total-pieces"
+                    >
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- FISH SUMMARY -->
+
+            <h2 class="summary-heading">
+
+                Fish Wise Summary
+
+            </h2>
+
+            <div class="result-grid">
+
+                <!-- ROHU -->
+
+                <div class="result-card glass">
+
+                    <h3>🐟 Rohu</h3>
+
+                    <p>
+                        Total Tubs :
+                        <span id="rohu-strubs">0</span>
+                    </p>
+
+                    <p>
+                        Total Pieces :
+                        <span id="rohu-pieces">0</span>
+                    </p>
+
+                    <p>
+                        Average :
+                        <span id="rohu-average">0</span>
+                    </p>
+
+                </div>
+
+                <!-- KATLA -->
+
+                <div class="result-card glass">
+
+                    <h3>🐟 Katla</h3>
+
+                    <p>
+                        Total Tubs :
+                        <span id="katla-strubs">0</span>
+                    </p>
+
+                    <p>
+                        Total Pieces :
+                        <span id="katla-pieces">0</span>
+                    </p>
+
+                    <p>
+                        Average :
+                        <span id="katla-average">0</span>
+                    </p>
+
+                </div>
+
+                <!-- GRASS -->
+
+                <div class="result-card glass">
+
+                    <h3>🐟 Grass</h3>
+
+                    <p>
+                        Total Tubs :
+                        <span id="grass-strubs">0</span>
+                    </p>
+
+                    <p>
+                        Total Pieces :
+                        <span id="grass-pieces">0</span>
+                    </p>
+
+                    <p>
+                        Average :
+                        <span id="grass-average">0</span>
+                    </p>
+
+                </div>
+
+                <!-- RB -->
+
+                <div class="result-card glass">
+
+                    <h3>🐟 RB</h3>
+
+                    <p>
+                        Total Tubs :
+                        <span id="rb-strubs">0</span>
+                    </p>
+
+                    <p>
+                        Total Pieces :
+                        <span id="rb-pieces">0</span>
+                    </p>
+
+                    <p>
+                        Average :
+                        <span id="rb-average">0</span>
+                    </p>
+
+                </div>
+
+                <!-- KB -->
+
+                <div class="result-card glass">
+
+                    <h3>🐟 KB</h3>
+
+                    <p>
+                        Total Tubs :
+                        <span id="kb-strubs">0</span>
+                    </p>
+
+                    <p>
+                        Total Pieces :
+                        <span id="kb-pieces">0</span>
+                    </p>
+
+                    <p>
+                        Average :
+                        <span id="kb-average">0</span>
+                    </p>
+
+                </div>
+
+                <!-- MIX -->
+
+                <div class="result-card glass">
+
+                    <h3>🐟 MIX</h3>
+
+                    <p>
+                        Total Tubs :
+                        <span id="mix-strubs">0</span>
+                    </p>
+
+                    <p>
+                        Total Pieces :
+                        <span id="mix-pieces">0</span>
+                    </p>
+
+                    <p>
+                        Average :
+                        <span id="mix-average">0</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+
+            <div
+                class="actions"
+                style="margin-top:30px;"
+            >
+
+                <button
+                    class="btn btn-primary"
+                    id="download-report"
+                    type="button"
+                >
+
+                    <i class="fas fa-download"></i>
+
+                    Download Report
+
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    id="save-record"
+                    type="button"
+                >
+
+                    <i class="fas fa-save"></i>
+
+                    Save Record
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- LOADER -->
+
+        <div
+            id="loader"
+            class="loader-container hidden"
+        >
+
+            <div class="spinner"></div>
+
+            <p>
+                Calculating...
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- SCRIPT -->
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>
